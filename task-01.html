@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Landing Page | Prodigy Infotech Task-01</title>
+  <style>
+    /* ====== Reset ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      scroll-behavior: smooth;
+    }
+
+    /* ====== Navbar ====== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 80px;
+      transition: all 0.4s ease;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #00e6e6;
+    }
+
+    /* ====== Navbar Change on Scroll ====== */
+    .navbar.scrolled {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar.scrolled .logo {
+      color: black;
+    }
+
+    .navbar.scrolled .nav-links a {
+      color: black;
+    }
+
+    .navbar.scrolled .nav-links a:hover {
+      color: #0077cc;
+    }
+
+    /* ====== Hero Section ====== */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(120deg, #007bff, #6610f2);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 600px;
+    }
+
+    /* ====== Sections ====== */
+    .section {
+      padding: 100px 20px;
+      text-align: center;
+      background: #f5f5f5;
+    }
+
+    .section:nth-child(even) {
+      background: #e9ecef;
+    }
+
+    .section h2 {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .section p {
+      font-size: 18px;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #333;
+    }
+
+    /* ====== Responsive Design ====== */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 15px 30px;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: white;
+        position: absolute;
+        top: 60px;
+        right: 30px;
+        width: 200px;
+        text-align: right;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links a {
+        color: black;
+        margin: 10px 0;
+      }
+
+      .hamburger {
+        display: block;
+        cursor: pointer;
+      }
+    }
+
+    @media (min-width: 769px) {
+      .hamburger {
+        display: none;
+      }
+    }
+
+    /* ====== Hamburger Icon ====== */
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: white;
+      margin: 5px;
+      transition: 0.3s;
+    }
+
+    .navbar.scrolled .hamburger div {
+      background: black;
+    }
+
+    /* ====== Animation for toggle ====== */
+    .hamburger.active div:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active div:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active div:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+  </style>
+</head>
+<body>
+  <!-- ====== Navigation Bar ====== -->
+  <header>
+    <nav class="navbar" id="navbar">
+      <div class="logo">Prodigy</div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ====== Hero Section ====== -->
+  <section id="home" class="hero">
+    <h1>Welcome to My Landing Page</h1>
+    <p>Scroll down to see the interactive navigation bar in action!</p>
+  </section>
+
+  <!-- ====== About Section ====== -->
+  <section id="about" class="section">
+    <h2>About Us</h2>
+    <p>We design modern, responsive, and interactive websites using the latest web technologies like HTML, CSS, and JavaScript.</p>
+  </section>
+
+  <!-- ====== Services Section ====== -->
+  <section id="services" class="section">
+    <h2>Our Services</h2>
+    <p>From design to deployment — we provide high-quality, scalable, and visually appealing digital solutions for your business.</p>
+  </section>
+
+  <!-- ====== Contact Section ====== -->
+  <section id="contact" class="section">
+    <h2>Contact Us</h2>
+    <p>Have a project in mind? Let's connect and make it happen together!</p>
+  </section>
+
+  <!-- ====== JavaScript ====== -->
+  <script>
+    // Change navbar color on scroll
+    window.addEventListener("scroll", function () {
+      const navbar = document.getElementById("navbar");
+      if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+
+    // Mobile menu toggle
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("nav-links");
+
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("active");
+      navLinks.classList.toggle("active");
+    });
+  </script>
+</body>
+</html>
